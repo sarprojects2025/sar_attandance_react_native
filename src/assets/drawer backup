@@ -1,0 +1,359 @@
+import * as React from 'react';
+import { View, StyleSheet,Text,Image,TouchableOpacity,Alert } from 'react-native';
+import { createDrawerNavigator, DrawerContentScrollView, DrawerItemList } from '@react-navigation/drawer';
+import Home from './Home';  // Default page
+import SwipePages from './SwipePages';
+import SwipePages2 from './SwipePages2';
+import Calendar from './Calendar';
+import WorkFromHome from './WorkFromHome'
+import WFHform from './WFHform'
+import testing from './testing';
+import Camera from './Camera'
+import haha from './haha'
+// import fcmtoken from './fcmtoken'
+// import Notification from './Notification'
+// import SpeechToText from './SpeechToText';
+import sarl from '../assets/sarl.png'
+import { DrawerContent } from '@react-navigation/drawer'; // For custom drawer content
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {launchImageLibrary}  from 'react-native-image-picker';
+import { useState,useEffect } from 'react';
+
+const Drawer = createDrawerNavigator();
+
+const CustomDrawerContent = (props) => {
+  const {navigation} =props;
+
+  const [profilePhoto,setProfilePhoto] = useState(null);
+  const [profileName,setProfileName] = useState("John Doe");
+  const [isProfileModalVisible,setProfileModalVisible] = useState(false);
+
+  useEffect(() => {
+    GetProfileImage();
+  }, []);
+
+  //
+
+  const GetProfileImage = async () => {
+    try {
+      const userId = await AsyncStorage.getItem('userId'); // Fetch userId from AsyncStorage
+      if (!userId) {
+        console.log("No userId found");
+        return;
+      }
+      const formdata = new FormData();
+      formdata.append("userid", userId); 
+  
+      const requestOptions = {
+        method: "POST",
+        body: formdata,
+        redirect: "follow",
+      };
+  
+      const response = await fetch(
+        "https://qr.zimaxxtech.com/SAR_payroll/api/profile_fetch_user_details.php",
+        requestOptions
+      );
+  
+      if (response.status == 200) {
+        const result = await response.json();  // Ensure this is awaited
+        console.log("Parsed Result: ", result);
+  
+        if (result && result.data && result.data.length > 0) {
+          const user = result.data[0];
+          setProfilePhoto(user.profile_img);  // Set profile image
+          setProfileName(user.name);  // Set profile name
+        } else {
+          console.error("Invalid response data:", result);
+        }
+      } else {
+        console.error("Failed to fetch profile image, status code:", response.status);
+      }
+    } catch (error) {
+      console.error("Error during fetch operation:", error);
+    }
+  };
+  
+
+  const handleProfileClick = () =>{
+    setProfileModalVisible(true);
+  };
+
+  const handleEditProfile = () => {
+    launchImageLibrary(
+      {
+        mediaType: 'photo',
+        maxWidth: 800,
+        maxHeight: 600,
+        quality: 0.5,
+      },
+      (response) => {
+        if (response.didCancel) {
+          console.log('User cancelled image picker');
+        } else if (response.errorCode) {
+          console.error('ImagePicker Error: ', response.errorMessage);
+        } else {
+          const uri = response.assets[0].uri;
+          setProfilePhoto(uri);  // Update profile photo in state
+          UpdateProfileImage(uri);  // Upload the new image to the server
+        }
+      }
+    );
+  };
+  
+  //Upload
+  const UpdateProfileImage = async (imageUri) => {
+    try {
+      const userId = await AsyncStorage.getItem('userId'); // Fetch userId from AsyncStorage
+      if (!userId) {
+        console.error("No userId found");
+        return;
+      }
+  
+      const formdata = new FormData();
+      formdata.append("userid", userId); // Add the userId to the form data
+      formdata.append("profile_img", {
+        uri: imageUri,
+        type: 'image/jpeg',
+        name: 'profile_image.jpg',
+      });
+  
+      const requestOptions = {
+        method: "POST",
+        body: formdata,
+        redirect: "follow",
+      };
+  
+      const response = await fetch(
+        "https://qr.zimaxxtech.com/SAR_payroll/api/upload_profile_image.php",
+        requestOptions
+      );
+  
+      const result = await response.text();
+      console.log("Profile image uploaded:", result);
+    } catch (error) {
+      console.error("Error during image upload:", error);
+    }
+  };
+  
+  
+
+  const handleLogout = async () => {
+    try {
+      // Remove user data from AsyncStorage
+      await AsyncStorage.removeItem('userId');
+      await AsyncStorage.removeItem('isPunchedIn');
+      await AsyncStorage.removeItem('isPunchedOut');
+      await AsyncStorage.removeItem('lastPunchDate');
+      await AsyncStorage.removeItem('punchInTime');
+      await AsyncStorage.removeItem('punchOutTime');
+      await AsyncStorage.removeItem('punchInLocation');
+      await AsyncStorage.removeItem('punchOutLocation');
+
+      // Redirect user to the Login page
+      Alert.alert('Logged out', 'You have been logged out successfully');
+      navigation.navigate('Login');
+    } catch (error) {
+      console.error('Failed to logout:', error);
+    }
+  };  
+
+return(
+  <View style={styles.drawerContainer}>
+  <DrawerContentScrollView {...props} contentContainerStyle={{ flexGrow: 1 }}>
+    <View style={styles.drawerContent}>
+      <Image source={sarl} style={styles.image} />
+      
+      {/* Profile Section */}
+      <View style={styles.profileContainer}>
+        <TouchableOpacity onPress={handleProfileClick} style={styles.profileImageContainer}>
+          <Image 
+            source={profilePhoto ? { uri: profilePhoto } : require('../assets/defaultProfile.png')} 
+            style={styles.profileImage} 
+          />
+        </TouchableOpacity>
+        <View style={styles.profileInfo}>
+          <Text style={styles.profileName}>{profileName}</Text>
+        </View>
+      </View>
+
+      <DrawerItemList {...props} />
+    </View>
+  </DrawerContentScrollView>
+
+  {/* Profile Modal - View Profile and Edit */}
+  {isProfileModalVisible && (
+    <View style={styles.profileModal}>
+      <Image 
+        source={profilePhoto ? { uri: profilePhoto } : require('../assets/defaultProfile.png')} 
+        style={styles.modalProfileImage} 
+      />
+      <View style={styles.modalButtons}>
+        <TouchableOpacity style={styles.modalButton} onPress={() => setProfileModalVisible(false)}>
+          <Text style={styles.modalButtonText}>Back</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.modalButton} onPress={handleEditProfile}>
+          <Text style={styles.modalButtonText}>Edit Profile</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  )}
+
+  {/* Logout Button */}
+  <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
+    <Text style={styles.logoutText}>Logout</Text>
+  </TouchableOpacity>
+</View>
+);
+};
+
+const App = () => {
+  return (
+    <Drawer.Navigator
+      initialRouteName="Punch In/Punch Out"
+      drawerContent={(props) => <CustomDrawerContent {...props} />}
+      screenOptions={{
+        drawerStyle: styles.drawerStyle,
+        headerStyle: styles.headerStyle,
+        headerTitleStyle: styles.headerTitleStyle,
+        drawerActiveTintColor: '#841584',
+        drawerInactiveTintColor: '#000',
+      }}
+    >
+      <Drawer.Screen name="Punch In/Punch Out" component={Home} />
+      <Drawer.Screen name="Calendar" component={Calendar} />
+      <Drawer.Screen name="Leaves" component={SwipePages} />
+      <Drawer.Screen name="View Leaves" component={SwipePages2} />
+       <Drawer.Screen name="Work From Home Testing" component={WorkFromHome} />
+      <Drawer.Screen name="Work From Home" component={WFHform} />
+      <Drawer.Screen name="Camera" component={Camera} />
+      <Drawer.Screen name="haha" component={haha} />
+    </Drawer.Navigator>
+  );
+};
+
+const styles = StyleSheet.create({
+  drawerContent: {
+    flex: 1,
+    backgroundColor: '#f7d2dd',
+    paddingTop:20,
+  },
+  image:{
+    width:'90%',
+    height:150,
+    resizeMode:'contain',
+    left:10
+  },
+  drawerStyle: {
+    marginTop:'10',
+    backgroundColor: '#fff',
+    width: 250,
+  },
+  headerStyle: {
+    backgroundColor: '#f7d2dd',
+  },
+  headerTitleStyle: {
+    color: 'black',
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+  drawerContainer: {
+    flex: 1,
+    justifyContent: 'space-between',
+    backgroundColor: '#f7d2dd',
+  },
+  logoutButton: {
+    backgroundColor: '#841584',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 20,
+    marginHorizontal: 20,
+    borderRadius: 5,
+  },
+  logoutText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  profileContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    marginBottom: 20,
+  },
+  profileImageContainer: {
+    marginRight: 15,
+  },
+  profileImage: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+    resizeMode: 'cover',
+  },
+  profileInfo: {
+    flex: 1,
+  },
+  profileName: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  // Profile Modal Styles
+  profileModal: {
+    position: 'absolute',
+    top: '30%',
+    left: '10%',
+    right: '10%',
+    backgroundColor: 'white',
+    padding: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    elevation: 5,
+  },
+  modalProfileImage: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    marginBottom: 20,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  modalButton: {
+    backgroundColor: '#841584',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 5,
+  },
+  modalButtonText: {
+    color: '#fff',
+    fontSize: 14,
+  },
+});
+
+export default App;
+
+
+
+
+
+// profile_fetch_user_details
+
+// const formdata = new FormData();
+// formdata.append("userid", "4");
+
+// const requestOptions = {
+//   method: "POST",
+//   body: formdata,
+//   redirect: "follow"
+// };
+
+// fetch("https://qr.zimaxxtech.com/SAR_payroll/api/profile_fetch_user_details.php", requestOptions)
+//   .then((response) => response.text())
+//   .then((result) => console.log(result))
+//   .catch((error) => console.error(error));

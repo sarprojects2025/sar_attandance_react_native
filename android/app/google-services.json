@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "577952277522",
+    "project_id": "testing-app-e27e1",
+    "storage_bucket": "testing-app-e27e1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:577952277522:android:81ef94d1ec68421dac24cb",
+        "android_client_info": {
+          "package_name": "com.att_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQZsgjjMXvZezXaiPzEbqX9q7H2vBqpVY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

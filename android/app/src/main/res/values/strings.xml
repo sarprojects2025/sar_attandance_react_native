@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SAR ATTENDANCE APP</string>
+    <!-- Add the default_notification_channel_id here -->
+    <string name="default_notification_channel_id">default_channel</string>
+</resources>
