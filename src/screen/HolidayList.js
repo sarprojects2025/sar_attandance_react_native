@@ -1,6 +1,7 @@
 // src/screens/HolidayListScreen.js
 import React, { useEffect, useState } from 'react';
 import { View, Text, FlatList, StyleSheet, ScrollView } from 'react-native';
+import { BASE_URL } from '../config';
 
 const HolidayList = () => {
   const [holidays, setHolidays] = useState([]);
@@ -12,7 +13,7 @@ const HolidayList = () => {
   const ViewHolidays = async () => {
     try {
       const response = await fetch(
-        'https://qr.zimaxxtech.com/SAR_payroll/api/holiday_list.php'
+        `${BASE_URL}/holiday_list.php`
       );
       const result = await response.json();
       if (result.Code == 200 && result.data) {

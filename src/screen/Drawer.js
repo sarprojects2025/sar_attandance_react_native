@@ -22,6 +22,7 @@ import sarl from '../assets/sarl.png';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useState, useEffect, useCallback} from 'react';
 import {useFocusEffect} from '@react-navigation/native';
+import { BASE_URL } from '../config';
 import ReportNotification from './notification/ReportNotification';
 // import ProfilePage from './ProfilePage';
 import CardsL from './CardsL';
@@ -69,7 +70,7 @@ const CustomDrawerContent = props => {
       };
 
       const response = await fetch(
-        'https://qr.zimaxxtech.com/SAR_payroll/api/profile_fetch_user_details.php',
+        `${BASE_URL}/profile_fetch_user_details.php`,
         requestOptions,
       );
 

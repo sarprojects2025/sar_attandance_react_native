@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
+import { BASE_URL } from '../config';
 const ViewLeave = () => {
   const [userId, setUserId] = useState('');
   const [vview, setView] = useState('');
@@ -57,7 +58,7 @@ const ViewLeave = () => {
 
     try {
       const response = await fetch(
-        'https://qr.zimaxxtech.com/SAR_payroll/api/view_emergency_leaves_by_userid.php',
+        `${BASE_URL}/view_emergency_leaves_by_userid.php`,
         requestOptions,
       );
 

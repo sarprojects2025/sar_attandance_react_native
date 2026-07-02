@@ -20,6 +20,7 @@ import {useFocusEffect} from '@react-navigation/native';
 import messaging from '@react-native-firebase/messaging';
 import PushNotification from 'react-native-push-notification';
 import LottieView from 'lottie-react-native';
+import { BASE_URL } from '../config';
 import locationIMG from '../assets/locationIMG.png'; // adjust the path as needed
 import clock from '../assets/clock.png'; 
 
@@ -168,7 +169,7 @@ const HomePage = ({navigation}) => {
 
     try {
       const response = await fetch(
-        'https://qr.zimaxxtech.com/SAR_payroll/api/saveFCMToken.php',
+        `${BASE_URL}/saveFCMToken.php`,
         requestOptions,
       );
       const result = await response.json();
@@ -271,7 +272,7 @@ const HomePage = ({navigation}) => {
               }
 
               const response = await fetch(
-                'https://qr.zimaxxtech.com/SAR_payroll/api/punch_in_out_test.php',
+                `${BASE_URL}/punch_in_out_test.php`,
                 {method: 'POST', body: formData},
               );
               const result = await response.json();
@@ -381,7 +382,7 @@ if (result.Code === 200) {
       };
 
       const response = await fetch(
-        'https://qr.zimaxxtech.com/SAR_payroll/api/homepage.php',
+        `${BASE_URL}/homepage.php`,
         requestOptions,
       );
       const result = await response.json();

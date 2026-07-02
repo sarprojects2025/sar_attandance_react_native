@@ -7,6 +7,7 @@ import LottieView from 'lottie-react-native';
 import CalendarIcon from '../assets/animations/CalendarIcon.json'
 import { useFocusEffect } from '@react-navigation/native';
 import { FlatList, TouchableOpacity } from 'react-native-gesture-handler';
+import { BASE_URL } from '../config';
 
 
 
@@ -78,7 +79,7 @@ const MyCalendar = ({navigation}) => {
   const fetchHolidays = async () => {
     try {
       const response = await fetch(
-        'https://qr.zimaxxtech.com/SAR_payroll/api/holiday_list.php',
+        `${BASE_URL}/holiday_list.php`,
       );
       const result = await response.json();
       if (result.Code == 200 && result.data) {
@@ -126,7 +127,7 @@ const MyCalendar = ({navigation}) => {
   
         // Fetch the data for the month
         const response = await fetch(
-          'https://qr.zimaxxtech.com/SAR_payroll/api/attendance_by_userid.php',
+          `${BASE_URL}/attendance_by_userid.php`,
           requestOptions
         );
         const result = await response.json();

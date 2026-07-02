@@ -5,6 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { TextInput } from "react-native-gesture-handler";
 import { launchImageLibrary } from 'react-native-image-picker';
 import FastImage from "react-native-fast-image";
+import { BASE_URL } from "../config";
 
 const ProfilePage = ({navigation}) =>{
 
@@ -67,7 +68,7 @@ const EditPage = async()=>{
 
     try{    
     const response = await fetch(  
-        'https://qr.zimaxxtech.com/SAR_payroll/api/user_profile.php',
+        `${BASE_URL}/user_profile.php`,
         requestOptions,
     );
     const result = await response.json();

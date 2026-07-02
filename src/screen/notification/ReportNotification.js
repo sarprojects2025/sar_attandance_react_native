@@ -21,6 +21,7 @@ import Spinner from 'react-native-loading-spinner-overlay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useFocusEffect} from '@react-navigation/native';
 import LottieView from 'lottie-react-native';
+import { BASE_URL } from '../../config';
 
 
 export default function ReportNotification({navigation}) {
@@ -95,7 +96,7 @@ export default function ReportNotification({navigation}) {
 
     try {
       const response = await fetch(
-        'https://qr.zimaxxtech.com/SAR_payroll/api/view_report_notification_list.php',
+        `${BASE_URL}/view_report_notification_list.php`,
         requestOptions,
       );
       const result = await response.json();
@@ -152,7 +153,7 @@ export default function ReportNotification({navigation}) {
 
       try {
         const response = await fetch(
-          'https://qr.zimaxxtech.com/SAR_payroll/api/report_notification_reply.php',
+          `${BASE_URL}/report_notification_reply.php`,
           requestOptions,
         );
         const result = await response.json();

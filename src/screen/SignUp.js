@@ -7,6 +7,7 @@ import Animated, { useSharedValue,useAnimatedStyle,Easing, withTiming } from 're
 import ConfettiCannon from 'react-native-confetti-cannon';
 import LottieView from "lottie-react-native";
 import { useFocusEffect } from "@react-navigation/native";
+import { BASE_URL } from "../config";
 
 
 const SignUp = ({navigation}) =>{
@@ -135,7 +136,7 @@ const handlePressIn = () => {
         };
 
         //Make the API call 
-        fetch("https://qr.zimaxxtech.com/SAR_payroll/api/add_user.php",requestOptions)
+        fetch(`${BASE_URL}/add_user.php`,requestOptions)
         .then((response) => {
             console.log('Response Status:', response.status); // Log the status code
             return response.text(); // Using text() to log the raw body

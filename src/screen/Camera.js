@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Button, Alert } from 'react-native';
 import { launchCamera } from 'react-native-image-picker';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { BASE_URL } from '../config';
 
 const ProfileScreen = ({ navigation }) => {
   const [userId, setUserId] = useState(null);
@@ -51,7 +52,7 @@ const ProfileScreen = ({ navigation }) => {
           redirect: "follow",
         };
 
-        fetch("https://qr.zimaxxtech.com/SAR_payroll/api/profile.php", requestOptions)
+        fetch(`${BASE_URL}/profile.php`, requestOptions)
           .then((response) => response.text())
           .then((result) => {
             console.log(result);

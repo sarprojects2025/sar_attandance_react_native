@@ -3,6 +3,7 @@ import { View, Button, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import messaging from '@react-native-firebase/messaging';
 import { getFCMToken } from './fcmtoken';
+import { BASE_URL } from './config';
 
 // // Foreground Notification Listener
 // const useForegroundNotification = () => {
@@ -29,7 +30,7 @@ const SendNotificationScreen = () => {
         return;
       }
   
-      const response = await fetch('https://qr.zimaxxtech.com/SAR_payroll/api/firebaseTest.php', {
+      const response = await fetch(`${BASE_URL}/firebaseTest.php`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ device_token: token }),  

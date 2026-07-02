@@ -11,6 +11,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import DatePicker from 'react-native-date-picker';
 import {Picker} from '@react-native-picker/picker';
 import Spinner from 'react-native-loading-spinner-overlay';
+import { BASE_URL } from '../config';
 
 const LeaveApplication = () => {
   const [loading, setLoading] = useState(false);
@@ -60,7 +61,7 @@ const LeaveApplication = () => {
     try {
       setLoading(true);
       const response = await fetch(
-        'https://qr.zimaxxtech.com/SAR_payroll/api/apply_leave.php',
+        `${BASE_URL}/apply_leave.php`,
         requestOptions,
       );
 

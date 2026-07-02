@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Platform } from 'react-native';
 import messaging from '@react-native-firebase/messaging';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { BASE_URL } from '../config';
 
 // Request Notification Permission
 const requestUserPermission = async () => {
@@ -48,7 +49,7 @@ const sendFCMTokenToServer = (fcmToken) => {
     redirect: "follow"
   };
 
-  fetch("https://qr.zimaxxtech.com/SAR_payroll/api/getfcmonesignal.php", requestOptions)
+  fetch(`${BASE_URL}/getfcmonesignal.php`, requestOptions)
     .then((response) => response.text())
     .then((result) => console.log("Server Response:", result))
     .catch((error) => console.error("API Error:", error));

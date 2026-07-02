@@ -9,6 +9,7 @@ import { Notifications } from 'react-native-notifications';
 import { useFocusEffect } from '@react-navigation/native';
 import { launchCamera,launchImageLibrary } from 'react-native-image-picker';
 import LottieView from 'lottie-react-native';
+import { BASE_URL } from '../config';
 
 
 
@@ -208,7 +209,7 @@ const HomePage = ({ navigation }) => {
       };
     
       try {
-        const response = await fetch("https://qr.zimaxxtech.com/SAR_payroll/api/upload_detect_person.php", requestOptions);
+        const response = await fetch(`${BASE_URL}/upload_detect_person.php`, requestOptions);
         const result = await response.json();
     
         if (result.Code == 200) {
@@ -319,7 +320,7 @@ const Userrr = async() =>{
 
           try {
           const response = await fetch(
-            'https://qr.zimaxxtech.com/SAR_payroll/api/updateWFHStatus.php',
+            `${BASE_URL}/updateWFHStatus.php`,
             {
               method: 'POST',
               body: formData,
@@ -405,7 +406,7 @@ const requestOptions = {
   redirect: "follow"
 };
 
-const response = await fetch("https://qr.zimaxxtech.com/SAR_payroll/api/checkwfhnotificationupdates.php", requestOptions);
+const response = await fetch(`${BASE_URL}/checkwfhnotificationupdates.php`, requestOptions);
 
 const responseText = await response.text(); // Get raw response
     console.log("Raw Camera able response",responseText);

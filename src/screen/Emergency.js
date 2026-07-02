@@ -12,6 +12,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import DatePicker from 'react-native-date-picker';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { useFocusEffect } from '@react-navigation/native';
+import { BASE_URL } from '../config';
 
 const LeaveApplication = () => {
   const [loading,setLoader] =useState(false);
@@ -92,7 +93,7 @@ const LeaveApplication = () => {
     try {
       setLoader(true);
       const response = await fetch(
-        'https://qr.zimaxxtech.com/SAR_payroll/api/emergency_leave.php',
+        `${BASE_URL}/emergency_leave.php`,
         requestOptions,
       );
       const result = await response.json();

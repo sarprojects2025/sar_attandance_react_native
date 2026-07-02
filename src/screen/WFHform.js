@@ -14,6 +14,7 @@ import Spinner from 'react-native-loading-spinner-overlay';
 import { toFormData } from 'axios';
 import LottieView from 'lottie-react-native';
 import {useFocusEffect} from '@react-navigation/native';
+import { BASE_URL } from '../config';
 import wfh from '../assets/animations/wfh.json'
 
 const LeaveApplication = () => {
@@ -120,7 +121,7 @@ const LeaveApplication = () => {
     try {
       setLoading(true);
       const response = await fetch(
-        "https://qr.zimaxxtech.com/SAR_payroll/api/apply_work_from_home.php",
+        `${BASE_URL}/apply_work_from_home.php`,
         requestOptions,
       );
 

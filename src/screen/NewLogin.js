@@ -23,6 +23,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import ConfettiCannon from 'react-native-confetti-cannon';
 import LottieView from 'lottie-react-native';
 import { launchCamera } from 'react-native-image-picker';
+import { BASE_URL } from '../config';
 
 const LoginPage = ({ navigation }) => {
   const [number, setNumber] = useState('');
@@ -130,7 +131,7 @@ const handleEditProfile = async () => {
       };
 
       const response = await fetch(
-        'https://qr.zimaxxtech.com/SAR_payroll/api/upload_profile_image.php',
+        `${BASE_URL}/upload_profile_image.php`,
         requestOptions,
       );
 
@@ -162,7 +163,7 @@ const handleEditProfile = async () => {
 
 const hitOtpAPI = async () => {
   try {
-    const response = await fetch('https://qr.zimaxxtech.com/SAR_payroll/api/eazyinfra_otp.php', {
+    const response = await fetch(`${BASE_URL}/eazyinfra_otp.php`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json', // Set header for JSON
@@ -226,7 +227,7 @@ console.log('🔍 Content-Type:', response.headers.get('content-type'));
   //     };
 
   //     const response = await fetch(
-  //       'https://qr.zimaxxtech.com/SAR_payroll/api/pyython_curl.php',
+  //       `${BASE_URL}/pyython_curl.php`,
   //       requestOptions,
   //     );
   //     const responseText = await response.text();
@@ -268,7 +269,7 @@ const handleLogin = async () => {
     formData.append('mobile_no', number);
     formData.append('password', password);
 
-    const response = await fetch('https://qr.zimaxxtech.com/SAR_payroll/api/login.php', {
+    const response = await fetch(`${BASE_URL}/login.php`, {
       method: 'POST',
       body: formData,
     });
@@ -301,7 +302,7 @@ const checkProfilePhoto = async (userId) => {
     formData.append("userid", userId);
 
     const response = await fetch(
-      "https://qr.zimaxxtech.com/SAR_payroll/api/checkprofileimage.php",
+      `${BASE_URL}/checkprofileimage.php`,
       {
         method: "POST",
         body: formData,
